@@ -39,6 +39,21 @@
             </div>
           </div>
 
+          <!-- Envoyer emails -->
+          <div class="bg-gray-800 rounded-lg p-6 border border-purple-500">
+            <h3 class="text-lg font-bold text-white mb-4">📧 Envoyer les résultats</h3>
+            <button
+              @click="sendEmails"
+              :disabled="sendingEmails"
+              class="w-full px-4 py-3 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {{ sendingEmails ? 'Envoi en cours...' : '📨 Envoyer PDF à tous les participants' }}
+            </button>
+            <p class="text-xs text-gray-400 mt-2">
+              Envoie un email avec le PDF "Perdu" à tous les participants
+            </p>
+          </div>
+
           <!-- Navigation des questions -->
           <div class="bg-gray-800 rounded-lg p-6 border border-green-500">
             <h3 class="text-lg font-bold text-white mb-4">Questions</h3>
@@ -200,6 +215,28 @@ const setCurrentQuestion = async (index: number) => {
 const nextQuestion = () => {
   if (currentQuestionIndex.value < questions.value.length - 1) {
     setCurrentQuestion(currentQuestionIndex.value + 1)
+  }
+}
+
+const sendingEmails = ref(false)
+
+const sendEmails = async () => {
+  if (!confirm('Êtes-vous sûr de vouloir envoyer le PDF à tous les participants ?')) {
+    return
+  }
+
+  try {
+    sendingEmails.value = true
+    const response = await useApi(`/api/sessions/${sessionId.value}/send-emails`, {
+      method: 'POST'
+    })
+
+    alert(`✅ Emails envoyés avec succès !\n${response.stats.success}/${response.stats.total} emails envoyés`)
+  } catch (err: any) {
+    alert(`❌ Erreur lors de l'envoi des emails: ${err.message || err}`)
+    console.error('Erreur lors de l\'envoi des emails:', err)
+  } finally {
+    sendingEmails.value = false
   }
 }
 
