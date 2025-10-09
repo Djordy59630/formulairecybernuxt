@@ -143,6 +143,7 @@
 
 <script setup lang="ts">
 const { register, login } = useAuth()
+const route = useRoute()
 
 const activeTab = ref('register')
 const loading = ref(false)
@@ -176,7 +177,13 @@ const handleRegister = async () => {
     if (data.user.role === 'admin') {
       navigateTo('/admin')
     } else {
-      navigateTo('/dashboard')
+      // Vérifier s'il y a un paramètre redirect
+      const redirectParam = route.query.redirect as string
+      if (redirectParam) {
+        navigateTo(`/dashboard?redirect=${encodeURIComponent(redirectParam)}`)
+      } else {
+        navigateTo('/dashboard')
+      }
     }
   } catch (err: any) {
     error.value = err.data?.message || 'Erreur lors de l\'inscription'
@@ -196,7 +203,13 @@ const handleLogin = async () => {
     if (data.user.role === 'admin') {
       navigateTo('/admin')
     } else {
-      navigateTo('/dashboard')
+      // Vérifier s'il y a un paramètre redirect
+      const redirectParam = route.query.redirect as string
+      if (redirectParam) {
+        navigateTo(`/dashboard?redirect=${encodeURIComponent(redirectParam)}`)
+      } else {
+        navigateTo('/dashboard')
+      }
     }
   } catch (err: any) {
     error.value = err.data?.message || 'Erreur lors de la connexion'

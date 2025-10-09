@@ -104,6 +104,33 @@ const error = ref('')
 const activeSession = ref<any>(null)
 const certificateLoading = ref(false)
 const certificateMessage = ref('')
+let pollingInterval: NodeJS.Timeout | null = null
+
+const pollSessionStatus = async () => {
+  try {
+    const data = await useApi('/api/sessions/my-active')
+    if (data.session) {
+      activeSession.value = data.session
+    }
+  } catch (err) {
+    // Silent error, polling continue
+  }
+}
+
+const startPolling = () => {
+  if (pollingInterval) {
+    clearInterval(pollingInterval)
+  }
+  // Polling toutes les 2 secondes
+  pollingInterval = setInterval(pollSessionStatus, 2000)
+}
+
+const stopPolling = () => {
+  if (pollingInterval) {
+    clearInterval(pollingInterval)
+    pollingInterval = null
+  }
+}
 
 const joinSession = async () => {
   try {
@@ -117,6 +144,9 @@ const joinSession = async () => {
 
     activeSession.value = data.session
     sessionCode.value = ''
+
+    // Démarrer le polling pour les mises à jour
+    startPolling()
   } catch (err: any) {
     error.value = err.data?.message || 'Erreur lors de la connexion à la session'
   } finally {
@@ -146,10 +176,37 @@ const requestCertificate = async () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   // Vérifier l'utilisateur
   if (!user.value) {
     navigateTo('/')
+    return
   }
+
+  // Vérifier s'il y a une session active au chargement
+  await pollSessionStatus()
+
+  // Si une session active existe, démarrer le polling
+  if (activeSession.value) {
+    startPolling()
+  }
+
+  // Récupérer le code de session depuis l'URL de redirection
+  const route = useRoute()
+  const redirectParam = route.query.redirect as string
+
+  if (redirectParam && redirectParam.startsWith('/join/')) {
+    const code = redirectParam.split('/join/')[1]
+    if (code) {
+      sessionCode.value = code.toUpperCase()
+      // Auto-rejoindre la session
+      await joinSession()
+    }
+  }
+})
+
+onUnmounted(() => {
+  // Arrêter le polling
+  stopPolling()
 })
 </script>

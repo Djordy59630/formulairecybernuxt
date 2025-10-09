@@ -94,15 +94,15 @@
                 v-for="(option, index) in currentQuestion.options"
                 :key="index"
                 :class="[
-                  'p-6 rounded-lg border-2 transition-all',
-                  'bg-gray-700 border-gray-600'
+                  'p-6 rounded-lg border-4 transition-all',
+                  getOptionColor(index)
                 ]"
               >
                 <div class="flex items-center">
-                  <span class="text-2xl font-bold text-green-400 mr-4">
+                  <span class="text-2xl font-bold mr-4">
                     {{ String.fromCharCode(65 + index) }}
                   </span>
-                  <span class="text-white text-lg">{{ option }}</span>
+                  <span class="text-white text-lg font-semibold">{{ option }}</span>
                 </div>
               </div>
             </div>
@@ -114,6 +114,12 @@
                 class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded transition-colors"
               >
                 ← Précédent
+              </button>
+              <button
+                @click="openFullscreen"
+                class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded transition-colors"
+              >
+                🖥️ Plein écran
               </button>
               <button
                 v-if="currentQuestionIndex < questions.length - 1"
@@ -201,6 +207,20 @@ const previousQuestion = () => {
   if (currentQuestionIndex.value > 0) {
     setCurrentQuestion(currentQuestionIndex.value - 1)
   }
+}
+
+const openFullscreen = () => {
+  navigateTo(`/admin/session/${sessionId.value}/fullscreen`)
+}
+
+const getOptionColor = (index: number) => {
+  const colors = [
+    'bg-red-600 border-red-400 text-white',
+    'bg-blue-600 border-blue-400 text-white',
+    'bg-yellow-600 border-yellow-400 text-white',
+    'bg-green-600 border-green-400 text-white'
+  ]
+  return colors[index] || colors[0]
 }
 
 let intervalId: NodeJS.Timeout | null = null

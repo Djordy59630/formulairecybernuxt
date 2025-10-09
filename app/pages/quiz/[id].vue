@@ -1,18 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 p-4">
-    <div class="max-w-3xl mx-auto">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <h1 class="text-2xl md:text-3xl font-bold text-green-400 font-mono mb-2">
-          {{ session?.name }}
-        </h1>
-        <ClientOnly>
-          <p class="text-gray-400">{{ user?.name }}</p>
-        </ClientOnly>
-      </div>
-
-      <!-- Waiting state -->
-      <div v-if="session?.status === 'waiting'" class="bg-gray-800 rounded-lg p-8 border border-yellow-500 text-center">
+  <div class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
+    <!-- Waiting state -->
+    <div v-if="session?.status === 'waiting'" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-gray-800 rounded-lg p-8 border border-yellow-500 text-center max-w-md">
         <div class="mb-4">
           <svg class="animate-spin h-12 w-12 mx-auto text-yellow-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -22,83 +12,48 @@
         <h2 class="text-xl font-bold text-white mb-2">En attente...</h2>
         <p class="text-gray-400">L'administrateur va bientôt démarrer le quiz</p>
       </div>
+    </div>
 
-      <!-- Active quiz -->
-      <div v-else-if="session?.status === 'active' && currentQuestion" class="bg-gray-800 rounded-lg p-6 md:p-8 border border-green-500">
-        <!-- Progress -->
-        <div class="mb-6">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-green-400 font-mono text-sm">
-              Question {{ session.currentQuestion + 1 }} / {{ totalQuestions }}
-            </span>
-            <span class="text-gray-400 text-sm">
-              {{ answeredQuestions }} répondues
-            </span>
-          </div>
-          <div class="w-full bg-gray-700 rounded-full h-2">
-            <div
-              class="bg-green-500 h-2 rounded-full transition-all"
-              :style="{ width: `${(answeredQuestions / totalQuestions) * 100}%` }"
-            ></div>
-          </div>
-        </div>
-
-        <!-- Question -->
-        <h2 class="text-xl md:text-2xl font-bold text-white mb-6">
-          {{ currentQuestion.question }}
-        </h2>
-
-        <!-- Options -->
-        <div class="grid grid-cols-1 gap-3 md:gap-4 mb-6">
-          <button
-            v-for="(option, index) in currentQuestion.options"
-            :key="index"
-            @click="selectAnswer(index)"
-            :disabled="hasAnswered"
-            :class="[
-              'p-4 md:p-6 rounded-lg border-2 transition-all text-left',
-              selectedAnswer === index
-                ? hasAnswered
-                  ? answerResult
-                    ? 'bg-green-900 border-green-500'
-                    : 'bg-red-900 border-red-500'
-                  : 'bg-blue-900 border-blue-500'
-                : 'bg-gray-700 border-gray-600 hover:border-gray-500',
-              hasAnswered && 'opacity-75 cursor-not-allowed'
-            ]"
-          >
-            <div class="flex items-center">
-              <span class="text-xl md:text-2xl font-bold text-green-400 mr-3 md:mr-4">
-                {{ String.fromCharCode(65 + index) }}
-              </span>
-              <span class="text-white text-base md:text-lg">{{ option }}</span>
-              <span v-if="selectedAnswer === index && hasAnswered" class="ml-auto text-xl md:text-2xl">
-                {{ answerResult ? '✓' : '✗' }}
-              </span>
-            </div>
-          </button>
-        </div>
-
-        <!-- Submit button -->
-        <button
-          v-if="!hasAnswered"
-          @click="submitAnswer"
-          :disabled="selectedAnswer === null || submitting"
-          class="w-full py-3 md:py-4 bg-green-500 hover:bg-green-600 text-gray-900 font-bold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {{ submitting ? 'Envoi...' : 'Valider ma réponse' }}
-        </button>
-
-        <!-- Answer feedback -->
-        <div v-if="hasAnswered" class="mt-4 p-4 rounded-lg" :class="answerResult ? 'bg-green-900 border border-green-500' : 'bg-red-900 border border-red-500'">
-          <p class="text-white font-semibold">
-            {{ answerResult ? '✓ Bonne réponse !' : '✗ Mauvaise réponse' }}
-          </p>
-        </div>
+    <!-- Active quiz - Fullscreen cards -->
+    <div v-else-if="session?.status === 'active' && currentQuestion" class="min-h-screen flex flex-col p-4">
+      <!-- Compact header -->
+      <div class="text-center mb-4">
+        <h1 class="text-xl font-bold text-green-400 font-mono">
+          {{ session?.name }}
+        </h1>
+        <p class="text-gray-400 text-sm">Question {{ session.currentQuestion + 1 }} / {{ totalQuestions }}</p>
       </div>
 
-      <!-- Finished state -->
-      <div v-else-if="session?.status === 'finished'" class="bg-gray-800 rounded-lg p-8 border border-blue-500 text-center">
+      <!-- Fullscreen answer cards -->
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <button
+          v-for="(option, index) in currentQuestion.options"
+          :key="index"
+          @click="selectAnswer(index)"
+          :disabled="hasAnswered"
+          :class="[
+            'rounded-3xl border-8 transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center',
+            getOptionColor(index),
+            selectedAnswer === index && !hasAnswered && 'ring-8 ring-white',
+            hasAnswered && selectedAnswer === index && (answerResult ? 'ring-8 ring-green-300' : 'ring-8 ring-red-300'),
+            hasAnswered && 'opacity-75 cursor-not-allowed'
+          ]"
+        >
+          <div class="text-center">
+            <div :class="['text-9xl font-black mb-4', getOptionTextColor(index)]">
+              {{ String.fromCharCode(65 + index) }}
+            </div>
+            <div v-if="selectedAnswer === index && hasAnswered" class="text-6xl">
+              {{ answerResult ? '✓' : '✗' }}
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Finished state -->
+    <div v-else-if="session?.status === 'finished'" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-gray-800 rounded-lg p-8 border border-blue-500 text-center max-w-md">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Quiz terminé !</h2>
         <p class="text-gray-400 mb-6">Vous avez répondu à toutes les questions</p>
         <button
@@ -169,10 +124,33 @@ const fetchCurrentQuestion = async () => {
   }
 }
 
-const selectAnswer = (index: number) => {
-  if (!hasAnswered.value) {
-    selectedAnswer.value = index
-  }
+const getOptionColor = (index: number) => {
+  const colors = [
+    'bg-red-600 border-red-400',
+    'bg-blue-600 border-blue-400',
+    'bg-yellow-500 border-yellow-300',
+    'bg-green-600 border-green-400'
+  ]
+  return colors[index] || colors[0]
+}
+
+const getOptionTextColor = (index: number) => {
+  const colors = [
+    'text-red-100',
+    'text-blue-100',
+    'text-yellow-100',
+    'text-green-100'
+  ]
+  return colors[index] || colors[0]
+}
+
+const selectAnswer = async (index: number) => {
+  if (hasAnswered.value) return
+
+  selectedAnswer.value = index
+
+  // Auto-submit après sélection
+  await submitAnswer()
 }
 
 const submitAnswer = async () => {
