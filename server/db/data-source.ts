@@ -67,13 +67,6 @@ export const SessionEntity = new EntitySchema({
       createDate: true,
     },
   },
-  relations: {
-    admin: {
-      type: 'many-to-one',
-      target: 'User',
-      joinColumn: { name: 'adminId' },
-    },
-  },
 })
 
 export const QuestionEntity = new EntitySchema({
@@ -97,14 +90,6 @@ export const QuestionEntity = new EntitySchema({
     order: {
       type: Number,
       default: 0,
-    },
-    conclusionType: {
-      type: String,
-      nullable: true,
-    },
-    conclusionData: {
-      type: 'simple-json',
-      nullable: true,
     },
   },
 })
@@ -131,18 +116,6 @@ export const SessionParticipantEntity = new EntitySchema({
     joinedAt: {
       type: 'timestamp',
       createDate: true,
-    },
-  },
-  relations: {
-    user: {
-      type: 'many-to-one',
-      target: 'User',
-      joinColumn: { name: 'userId' },
-    },
-    session: {
-      type: 'many-to-one',
-      target: 'Session',
-      joinColumn: { name: 'sessionId' },
     },
   },
 })
@@ -177,23 +150,6 @@ export const AnswerEntity = new EntitySchema({
       createDate: true,
     },
   },
-  relations: {
-    user: {
-      type: 'many-to-one',
-      target: 'User',
-      joinColumn: { name: 'userId' },
-    },
-    question: {
-      type: 'many-to-one',
-      target: 'Question',
-      joinColumn: { name: 'questionId' },
-    },
-    sessionParticipant: {
-      type: 'many-to-one',
-      target: 'SessionParticipant',
-      joinColumn: { name: 'sessionParticipantId' },
-    },
-  },
 })
 
 export const AppDataSource = new DataSource({
@@ -203,7 +159,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'cyber_quiz',
-  synchronize: true,
+  synchronize: false,
   logging: false,
   entities: [UserEntity, SessionEntity, QuestionEntity, SessionParticipantEntity, AnswerEntity],
 })
