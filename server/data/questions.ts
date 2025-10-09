@@ -186,4 +186,114 @@ export const cyberSecurityQuestions = [
     correctAnswer: 2,
     order: 17
   },
+  {
+    question: "Votre collègue vous demande votre mot de passe par email. Comment réagissez-vous ?",
+    options: [
+      "Je lui donne si c'est pour le travail",
+      "Je refuse catégoriquement et signale l'incident",
+      "Je lui donne mais lui demande de le changer après",
+      "Je lui envoie par SMS plutôt que par email"
+    ],
+    correctAnswer: 1,
+    order: 18
+  },
+  {
+    question: "Vous trouvez une clé USB dans le parking de votre entreprise. Que faites-vous ?",
+    options: [
+      "Je la branche sur mon ordinateur pour voir à qui elle appartient",
+      "Je la ramène à la sécurité sans la brancher",
+      "Je la garde pour mon usage personnel",
+      "Je la jette directement à la poubelle"
+    ],
+    correctAnswer: 1,
+    order: 19
+  },
+  {
+    question: "Vous êtes dans un café avec WiFi gratuit. Devriez-vous consulter votre compte bancaire ?",
+    options: [
+      "Oui, si le WiFi a un cadenas",
+      "Oui, en navigation privée",
+      "Non, jamais sur un réseau WiFi public sans VPN",
+      "Oui, si j'utilise Chrome"
+    ],
+    correctAnswer: 2,
+    order: 20
+  },
+  {
+    question: "Quelqu'un vous envoie un fichier pdf par email. Quelle est votre réaction ?",
+    options: [
+      "Je l'ouvre pour voir ce que c'est",
+      "Je le supprime immédiatement sans l'ouvrir",
+      "Je le scanne avec mon antivirus puis je l'ouvre",
+      "Je le renomme en .txt pour le lire"
+    ],
+    correctAnswer: 1,
+    order: 21
+  },
+  {
+    question: "Vous devez partager un mot de passe temporaire avec un collègue. Comment procédez-vous ?",
+    options: [
+      "Je l'envoie par email",
+      "Je l'écris sur un post-it",
+      "Je le dis oralement ou via un outil de partage sécurisé qui s'autodétruit",
+      "Je le mets dans le chat d'équipe"
+    ],
+    correctAnswer: 2,
+    order: 22
+  },
+  {
+    question: "Vous quittez votre bureau pour déjeuner. Que faites-vous de votre ordinateur ?",
+    options: [
+      "Je le laisse allumé, personne ne viendra",
+      "Je verrouille ma session (Win+L ou Cmd+Ctrl+Q)",
+      "Je ferme juste l'écran",
+      "J'éteins complètement l'ordinateur"
+    ],
+    correctAnswer: 1,
+    order: 23
+  },
+  {
+    question: "Vous recevez un appel de quelqu'un se présentant comme 'le support technique Microsoft'. Que faites-vous ?",
+    options: [
+      "Je suis ses instructions pour 'réparer' mon PC",
+      "Je raccroche immédiatement, Microsoft n'appelle jamais les particuliers",
+      "Je lui donne accès à distance à mon ordinateur",
+      "Je lui donne ma carte bancaire pour le service"
+    ],
+    correctAnswer: 1,
+    order: 24
+  },
+  {
+    question: "Quelle est la meilleure façon de créer un mot de passe que vous pouvez retenir ?",
+    options: [
+      "Utiliser le nom de votre animal de compagnie",
+      "Créer une phrase secrète longue que vous transformez (ex: 'J'adore manger 3 pizzas!' → Jam3p!)",
+      "Utiliser votre date de naissance",
+      "Utiliser 'motdepasse123'"
+    ],
+    correctAnswer: 1,
+    order: 25
+  },
+  {
+    question: "Un popup s'affiche : 'Votre ordinateur est infecté ! Appelez ce numéro maintenant'. Que faites-vous ?",
+    options: [
+      "J'appelle le numéro par précaution",
+      "Je ferme le popup et je scanne mon PC avec mon antivirus officiel",
+      "Je paie pour le 'nettoyage' proposé",
+      "Je clique sur 'Nettoyer maintenant'"
+    ],
+    correctAnswer: 1,
+    order: 26
+  },
+  {
+    question: "Quelle affirmation résume le mieux la cybersécurité au quotidien ?",
+    options: [
+      "Seuls les hackers et les experts en informatique doivent s'en préoccuper",
+      "Le meilleur antivirus, c'est vous-même et votre bon sens",
+      "Tant que j'ai un antivirus, je peux tout faire sans risque",
+      "La cybersécurité ne concerne que les grandes entreprises"
+    ],
+    correctAnswer: 1,
+    order: 27
+  }
 ]
