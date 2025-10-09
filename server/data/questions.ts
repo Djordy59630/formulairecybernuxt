@@ -1,222 +1,332 @@
 export const cyberSecurityQuestions = [
   {
-    question: "Qu'est-ce qu'un phishing ?",
+    question: "Quel indicateur dans un email est le PLUS suspect pour détecter une tentative de phishing ?",
     options: [
-      "Un virus informatique",
-      "Une technique d'hameçonnage pour voler des informations personnelles",
-      "Un logiciel de protection",
-      "Un type de mot de passe"
+      "L'email contient des images",
+      "Le nom de domaine de l'expéditeur diffère légèrement du site officiel",
+      "L'email est en HTML",
+      "Le message est court"
     ],
     correctAnswer: 1,
     order: 1
   },
   {
-    question: "Quelle est la longueur minimale recommandée pour un mot de passe sécurisé ?",
+    question: "Combien de temps faudrait-il à un ordinateur moderne pour craquer un mot de passe de 8 caractères avec minuscules et majuscules ?",
     options: [
-      "6 caractères",
-      "8 caractères",
-      "12 caractères",
-      "16 caractères"
+      "Quelques secondes",
+      "Plusieurs années",
+      "Quelques heures",
+      "Instantanément"
     ],
     correctAnswer: 2,
     order: 2
   },
   {
-    question: "Qu'est-ce qu'un ransomware ?",
+    question: "Quelle est la première action à faire si votre système est infecté par un ransomware ?",
     options: [
-      "Un logiciel de sauvegarde",
-      "Un logiciel malveillant qui chiffre vos données et demande une rançon",
-      "Un antivirus gratuit",
-      "Un système d'exploitation"
+      "Payer immédiatement la rançon",
+      "Redémarrer l'ordinateur en mode sans échec",
+      "Déconnecter immédiatement du réseau",
+      "Formater le disque dur"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 3
   },
   {
-    question: "Que signifie HTTPS dans une URL ?",
+    question: "Un site affiche 'HTTPS' et un cadenas vert. Est-il nécessairement sûr ?",
     options: [
-      "Hyper Text Protocol Secure",
-      "High Transfer Protocol System",
-      "Hyper Text Transfer Protocol Secure",
-      "Home Text Transfer Protocol"
+      "Oui, HTTPS garantit que le site est légitime",
+      "Oui, le cadenas prouve l'authenticité du propriétaire",
+      "Non, HTTPS chiffre seulement la communication, pas l'identité réelle du site",
+      "Non, seuls les sites en HTTP sont sécurisés"
     ],
     correctAnswer: 2,
     order: 4
   },
   {
-    question: "Qu'est-ce que l'authentification à deux facteurs (2FA) ?",
+    question: "Quelle méthode de 2FA est considérée comme la MOINS sécurisée ?",
     options: [
-      "Un mot de passe de 2 caractères",
-      "Deux mots de passe différents",
-      "Une méthode d'authentification nécessitant deux preuves d'identité distinctes",
-      "Une double vérification du nom d'utilisateur"
+      "Application d'authentification (Google Authenticator, Authy)",
+      "Clé de sécurité physique (YubiKey)",
+      "SMS sur téléphone mobile",
+      "Code de sauvegarde unique"
     ],
     correctAnswer: 2,
     order: 5
   },
   {
-    question: "Quel type d'attaque consiste à deviner un mot de passe en essayant toutes les combinaisons possibles ?",
+    question: "Combien de tentatives par seconde un attaquant peut-il faire lors d'une attaque brute force hors ligne sur un hash MD5 ?",
     options: [
-      "Phishing",
-      "Man-in-the-middle",
-      "Brute force",
-      "SQL injection"
+      "Environ 1 000",
+      "Environ 10 millions",
+      "Plusieurs milliards",
+      "Une centaine"
     ],
     correctAnswer: 2,
     order: 6
   },
   {
-    question: "Qu'est-ce qu'un VPN ?",
+    question: "Un VPN protège-t-il contre tous les types de tracking en ligne ?",
     options: [
-      "Un virus très puissant",
-      "Un réseau privé virtuel qui sécurise votre connexion internet",
-      "Un type de pare-feu",
-      "Un protocole de messagerie"
+      "Oui, il rend totalement anonyme",
+      "Non, les cookies et fingerprinting fonctionnent toujours",
+      "Oui, mais seulement avec un VPN payant",
+      "Non, seul Tor peut faire ça"
     ],
     correctAnswer: 1,
     order: 7
   },
   {
-    question: "Que devez-vous faire si vous recevez un email suspect d'une banque vous demandant vos identifiants ?",
+    question: "Quelle technique les banques légitimes n'utilisent JAMAIS dans leurs emails ?",
     options: [
-      "Répondre immédiatement avec vos informations",
-      "Cliquer sur le lien et vérifier",
-      "Ne pas cliquer et contacter directement votre banque",
-      "Transférer l'email à vos amis"
+      "Vous saluer par votre nom complet",
+      "Inclure leur logo officiel",
+      "Demander de cliquer sur un lien pour 'vérifier votre compte'",
+      "Vous envoyer des notifications de transaction"
     ],
     correctAnswer: 2,
     order: 8
   },
   {
-    question: "Qu'est-ce qu'un malware ?",
+    question: "Quel type de malware peut se propager sans action de l'utilisateur ?",
     options: [
-      "Un logiciel malveillant conçu pour endommager ou infiltrer un système",
-      "Un outil de développement",
-      "Un système de sauvegarde",
-      "Un type de réseau social"
+      "Ver (Worm)",
+      "Trojan (Cheval de Troie)",
+      "Spyware",
+      "Adware"
     ],
     correctAnswer: 0,
     order: 9
   },
   {
-    question: "Quelle est la meilleure pratique pour les mots de passe ?",
+    question: "Quelle est la vulnérabilité des gestionnaires de mots de passe ?",
     options: [
-      "Utiliser le même mot de passe partout",
-      "Utiliser des mots de passe différents et complexes pour chaque compte",
-      "Noter tous vos mots de passe sur un post-it",
-      "Utiliser votre date de naissance"
+      "Ils stockent tout en clair",
+      "Le mot de passe maître devient un point de défaillance unique",
+      "Ils ne peuvent pas générer de mots de passe forts",
+      "Ils ne fonctionnent pas avec l'authentification à deux facteurs"
     ],
     correctAnswer: 1,
     order: 10
   },
   {
-    question: "Qu'est-ce qu'une attaque DDoS ?",
+    question: "Quelle est la capacité maximale typique d'une attaque DDoS moderne enregistrée en 2023 ?",
     options: [
-      "Un virus qui supprime des fichiers",
-      "Une attaque par déni de service distribué qui surcharge un serveur",
-      "Un logiciel de cryptage",
-      "Un type de spam"
+      "10 Gbps",
+      "100 Gbps",
+      "Plus de 1 Tbps",
+      "500 Mbps"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 11
   },
   {
-    question: "Que signifie le terme 'Zero-day' en cybersécurité ?",
+    question: "Pourquoi une vulnérabilité 'Zero-day' est-elle particulièrement dangereuse ?",
     options: [
-      "Un antivirus gratuit",
-      "Une vulnérabilité inconnue des développeurs qui peut être exploitée",
-      "Un système sans faille de sécurité",
-      "Un délai de réponse instantané"
+      "Elle ne peut jamais être corrigée",
+      "Les attaquants l'exploitent avant qu'un patch existe",
+      "Elle affecte tous les systèmes d'exploitation",
+      "Elle est gratuite sur le dark web"
     ],
     correctAnswer: 1,
     order: 12
   },
   {
-    question: "Qu'est-ce que le 'social engineering' ?",
+    question: "Quelle technique de social engineering consiste à suivre quelqu'un dans un bâtiment sécurisé ?",
     options: [
-      "Un réseau social professionnel",
-      "Une technique de manipulation psychologique pour obtenir des informations confidentielles",
-      "Un logiciel de gestion de projet",
-      "Un cours universitaire"
+      "Phishing",
+      "Pretexting",
+      "Tailgating",
+      "Baiting"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 13
   },
   {
-    question: "Quelle est la fonction principale d'un pare-feu (firewall) ?",
+    question: "Un pare-feu Windows Defender activé protège-t-il contre les attaques internes (lateral movement) ?",
     options: [
-      "Accélérer la connexion internet",
-      "Filtrer le trafic réseau entrant et sortant selon des règles de sécurité",
-      "Nettoyer les virus",
-      "Sauvegarder les données"
+      "Oui, complètement",
+      "Non, il bloque uniquement le trafic externe",
+      "Partiellement, selon la configuration des règles",
+      "Seulement si combiné avec un antivirus"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 14
   },
   {
-    question: "Qu'est-ce qu'une injection SQL ?",
+    question: "Quelle injection SQL permet de contourner une authentification basique ?",
     options: [
-      "Un médicament pour ordinateur",
-      "Une technique d'attaque qui exploite les failles des bases de données",
-      "Un langage de programmation",
-      "Un type de sauvegarde"
+      "SELECT * FROM users",
+      "DROP TABLE users;",
+      "' OR '1'='1' --",
+      "UPDATE users SET admin=1"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 15
   },
   {
-    question: "Pourquoi est-il important de faire les mises à jour de sécurité ?",
+    question: "Quel pourcentage des cyberattaques exploitent des vulnérabilités pour lesquelles un patch existe déjà ?",
     options: [
-      "Pour avoir de nouvelles fonctionnalités uniquement",
-      "Pour corriger les vulnérabilités de sécurité découvertes",
-      "Pour ralentir l'ordinateur",
-      "Ce n'est pas important"
+      "Environ 20%",
+      "Environ 40%",
+      "Environ 60%",
+      "Environ 90%"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 16
   },
   {
-    question: "Qu'est-ce qu'un certificat SSL ?",
+    question: "Que vérifie réellement un certificat SSL/TLS ?",
     options: [
-      "Un diplôme en informatique",
-      "Un protocole qui sécurise les communications entre navigateur et serveur",
-      "Un type de virus",
-      "Un mot de passe spécial"
+      "Que le site web est sûr et sans virus",
+      "L'identité du propriétaire du domaine et le chiffrement",
+      "Que vos données ne seront jamais volées",
+      "La vitesse de connexion au serveur"
     ],
     correctAnswer: 1,
     order: 17
   },
   {
-    question: "Qu'est-ce que le 'dark web' ?",
+    question: "Quelle proportion d'Internet représente approximativement le Dark Web ?",
     options: [
-      "Un navigateur web noir",
-      "Une partie cachée d'internet non indexée par les moteurs de recherche standard",
-      "Un nouveau réseau social",
-      "Un virus dangereux"
+      "50%",
+      "25%",
+      "Moins de 1%",
+      "10%"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 18
   },
   {
-    question: "Que faire si votre ordinateur est infecté par un ransomware ?",
+    question: "Quel pourcentage des entreprises qui paient une rançon récupèrent réellement toutes leurs données ?",
     options: [
-      "Payer immédiatement la rançon",
-      "Déconnecter du réseau, ne pas payer et contacter un expert en sécurité",
-      "Redémarrer l'ordinateur",
-      "Ignorer le message"
+      "100%",
+      "80%",
+      "Moins de 50%",
+      "65%"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
     order: 19
   },
   {
-    question: "Qu'est-ce que le chiffrement de bout en bout (E2E) ?",
+    question: "Dans quel cas le chiffrement E2E peut-il être compromis ?",
     options: [
-      "Un type de câble réseau",
-      "Un système où seuls l'expéditeur et le destinataire peuvent lire les messages",
-      "Un logiciel de compression",
-      "Une technique de sauvegarde"
+      "Jamais, c'est impossible",
+      "Si l'appareil de l'utilisateur est compromis (malware, keylogger)",
+      "Si le serveur est hacké",
+      "Uniquement avec une autorisation judiciaire"
     ],
     correctAnswer: 1,
     order: 20
+  },
+  {
+    question: "Quel protocole permet d'établir une connexion sécurisée entre un client et un serveur VPN ?",
+    options: [
+      "HTTP",
+      "FTP",
+      "OpenVPN ou WireGuard",
+      "SMTP"
+    ],
+    correctAnswer: 2,
+    order: 21
+  },
+  {
+    question: "Combien de bits contient une clé de chiffrement AES-256 ?",
+    options: [
+      "128 bits",
+      "256 bits",
+      "512 bits",
+      "1024 bits"
+    ],
+    correctAnswer: 1,
+    order: 22
+  },
+  {
+    question: "Quelle est la principale faiblesse du protocole WEP pour les réseaux WiFi ?",
+    options: [
+      "Il est trop lent",
+      "Il peut être cracké en quelques minutes avec les bons outils",
+      "Il ne fonctionne pas avec les smartphones",
+      "Il consomme trop d'énergie"
+    ],
+    correctAnswer: 1,
+    order: 23
+  },
+  {
+    question: "Qu'est-ce qu'un 'honeypot' en cybersécurité ?",
+    options: [
+      "Un type de malware sucré",
+      "Un système piège conçu pour attirer et détecter les attaquants",
+      "Un gestionnaire de mots de passe",
+      "Un protocole de chiffrement"
+    ],
+    correctAnswer: 1,
+    order: 24
+  },
+  {
+    question: "Quelle attaque consiste à intercepter la communication entre deux parties ?",
+    options: [
+      "Phishing",
+      "DDoS",
+      "Man-in-the-Middle (MITM)",
+      "Brute Force"
+    ],
+    correctAnswer: 2,
+    order: 25
+  },
+  {
+    question: "Quel port TCP est utilisé par défaut pour les connexions HTTPS ?",
+    options: [
+      "80",
+      "443",
+      "8080",
+      "21"
+    ],
+    correctAnswer: 1,
+    order: 26
+  },
+  {
+    question: "Qu'est-ce que le 'privilege escalation' ?",
+    options: [
+      "Augmenter la vitesse d'un processeur",
+      "Obtenir des droits d'accès supérieurs dans un système",
+      "Améliorer les performances réseau",
+      "Installer plusieurs antivirus"
+    ],
+    correctAnswer: 1,
+    order: 27
+  },
+  {
+    question: "Quelle technique utilise des caractères spéciaux pour exploiter une commande système ?",
+    options: [
+      "Buffer Overflow",
+      "SQL Injection",
+      "Command Injection",
+      "Cross-Site Scripting"
+    ],
+    correctAnswer: 2,
+    order: 28
+  },
+  {
+    question: "Combien de temps faut-il garder des logs de sécurité selon les bonnes pratiques ?",
+    options: [
+      "1 semaine",
+      "1 mois",
+      "Au minimum 6 mois à 1 an",
+      "Pas besoin de les garder"
+    ],
+    correctAnswer: 2,
+    order: 29
+  },
+  {
+    question: "Qu'est-ce qu'une attaque par force brute distribuée (Distributed Brute Force) ?",
+    options: [
+      "Une attaque depuis plusieurs machines pour éviter la détection",
+      "Un virus qui se propage rapidement",
+      "Un type de ransomware",
+      "Une technique de phishing avancée"
+    ],
+    correctAnswer: 0,
+    order: 30
   }
 ]
