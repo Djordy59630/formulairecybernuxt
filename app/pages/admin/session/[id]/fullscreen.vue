@@ -51,15 +51,17 @@
             v-for="(option, index) in currentQuestion.options"
             :key="index"
             :class="[
-              'rounded-3xl border-8 flex items-center justify-center p-4 transition-all',
+              'rounded-3xl border-8 flex items-center justify-center p-4 transition-all relative',
               getOptionColor(index)
             ]"
           >
+            <!-- Lettre en haut à gauche -->
+            <div class="absolute top-4 left-4 text-5xl font-black">
+              {{ String.fromCharCode(65 + index) }}
+            </div>
+
             <div class="text-center">
-              <div class="text-6xl font-black mb-3">
-                {{ String.fromCharCode(65 + index) }}
-              </div>
-              <div class="text-2xl font-bold leading-tight">
+              <div class="text-6xl font-bold leading-tight">
                 {{ option }}
               </div>
             </div>
