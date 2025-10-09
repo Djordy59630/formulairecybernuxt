@@ -51,6 +51,10 @@ export const SessionEntity = new EntitySchema({
       type: Number,
       default: 0,
     },
+    questionPhase: {
+      type: String,
+      default: 'answer',
+    },
     status: {
       type: String,
       default: 'waiting',
@@ -93,6 +97,14 @@ export const QuestionEntity = new EntitySchema({
     order: {
       type: Number,
       default: 0,
+    },
+    conclusionType: {
+      type: String,
+      nullable: true,
+    },
+    conclusionData: {
+      type: 'simple-json',
+      nullable: true,
     },
   },
 })
