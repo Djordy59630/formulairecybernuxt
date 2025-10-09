@@ -49,9 +49,7 @@
             >
               {{ sendingEmails ? 'Envoi en cours...' : '📨 Envoyer PDF à tous les participants' }}
             </button>
-            <p class="text-xs text-gray-400 mt-2">
-              Envoie un email avec le PDF "Perdu" à tous les participants
-            </p>
+            
           </div>
 
           <!-- Navigation des questions -->
