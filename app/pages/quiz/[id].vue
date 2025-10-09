@@ -67,9 +67,9 @@
           </h2>
           <div class="text-green-500 font-mono text-lg space-y-2">
             <p class="animate-pulse">▓▓▓▓▓▓▓▓▓▓ ENCRYPTING DATA ▓▓▓▓▓▓▓▓▓▓</p>
-            <p class="animate-pulse delay-100">// Waiting for next question...</p>
-            <p class="text-gray-400 text-sm mt-4">
-              {{ answerResult ? '✓ Réponse correcte enregistrée' : '✗ Réponse incorrecte enregistrée' }}
+            <p class="animate-pulse delay-100">// Hacking the mainframe...</p>
+            <p class="text-gray-400 text-sm mt-4 animate-pulse delay-200">
+              🔐 Your answer is safe in the vault!
             </p>
           </div>
         </div>
