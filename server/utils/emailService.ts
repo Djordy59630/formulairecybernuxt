@@ -2,15 +2,21 @@ import nodemailer from 'nodemailer'
 
 // Configuration du transporteur email
 // IMPORTANT: Configurez vos identifiants SMTP dans les variables d'environnement
-const transporter = nodemailer.createTransport({
+const transportConfig: any = {
   host: process.env.SMTP_HOST || 'smtp.gmail.com',
   port: parseInt(process.env.SMTP_PORT || '587'),
   secure: false, // true pour 465, false pour autres ports
-  auth: {
-    user: process.env.SMTP_USER, // Votre email
-    pass: process.env.SMTP_PASS  // Votre mot de passe ou app password
+}
+
+// N'ajouter l'authentification que si les identifiants sont fournis
+if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+  transportConfig.auth = {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS
   }
-})
+}
+
+const transporter = nodemailer.createTransport(transportConfig)
 
 export async function sendEmailWithPDF(
   to: string,
@@ -19,7 +25,7 @@ export async function sendEmailWithPDF(
 ) {
   try {
     const info = await transporter.sendMail({
-      from: `"Cyber Quiz" <${process.env.SMTP_USER}>`,
+      from: `"Cyber Quiz" <${process.env.SMTP_USER || 'noreply@cyberquiz.com'}>`,
       to: to,
       subject: '🎯 Merci d\'avoir participé au Cyber Quiz !',
       html: `
@@ -68,8 +74,8 @@ export async function sendEmailWithPDF(
 
     console.log('✅ Email envoyé à:', to)
     return { success: true, messageId: info.messageId }
-  } catch (error) {
+  } catch (error: any) {
     console.error('❌ Erreur envoi email à', to, ':', error)
-    return { success: false, error: error.message }
+    return { success: false, error: error?.message || 'Erreur inconnue' }
   }
 }

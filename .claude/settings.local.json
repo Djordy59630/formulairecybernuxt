@@ -14,7 +14,8 @@
       "Bash(findstr:*)",
       "Bash(taskkill:*)",
       "Bash(find:*)",
-      "Bash(curl -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QHRlc3QuZnIiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTk5MzUwOTIsImV4cCI6MTc2MDUzOTg5Mn0.QQAXeKx8bErBkPGT6YWY9R9E2BiCI9YifOpTFojyvZE\" http://localhost:3000/admin)"
+      "Bash(curl -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QHRlc3QuZnIiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTk5MzUwOTIsImV4cCI6MTc2MDUzOTg5Mn0.QQAXeKx8bErBkPGT6YWY9R9E2BiCI9YifOpTFojyvZE\" http://localhost:3000/admin)",
+      "Bash(npx tsc:*)"
     ],
     "deny": [],
     "ask": []
