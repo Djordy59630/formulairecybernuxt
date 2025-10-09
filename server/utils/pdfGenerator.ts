@@ -79,10 +79,38 @@ export async function generatePerduPDF(questions: Question[]): Promise<Buffer> {
     doc.fillColor('#FF0000')
       .fontSize(120)
       .font('Helvetica-Bold')
-      .text('PERDU', 50, 200, {
+      .text('PERDU', 50, 150, {
         align: 'center',
         width: doc.page.width - 100
       })
+
+    // Message de menace - fichier infecté
+    doc.fillColor('#FF0000')
+      .fontSize(20)
+      .font('Helvetica-Bold')
+      .text('⚠️ FICHIER INFECTÉ ⚠️', 50, 300, {
+        align: 'center',
+        width: doc.page.width - 100
+      })
+
+    doc.fillColor('#FFFFFF')
+      .fontSize(16)
+      .font('Helvetica')
+      .text('Ce fichier est maintenant infecté.', 50, 340, {
+        align: 'center',
+        width: doc.page.width - 100
+      })
+
+    doc.fillColor('#FFFFFF')
+      .fontSize(16)
+      .font('Helvetica-Bold')
+      .text('Nous pouvons prendre le contrôle à distance de votre appareil.', 50, 370, {
+        align: 'center',
+        width: doc.page.width - 100
+      })
+
+    // Séparation
+    doc.moveTo(100, 420).lineTo(doc.page.width - 100, 420).stroke('#666666')
 
     // Message motivant
     doc.fillColor('#00FF00')
@@ -97,6 +125,14 @@ export async function generatePerduPDF(questions: Question[]): Promise<Buffer> {
       .fontSize(22)
       .font('Helvetica-Bold')
       .text('Le meilleur antivirus, c\'est VOUS !', 50, 490, {
+        align: 'center',
+        width: doc.page.width - 100
+      })
+
+    doc.fillColor('#FFFF00')
+      .fontSize(14)
+      .font('Helvetica-Oblique')
+      .text('(Ceci était une simulation pédagogique)', 50, 540, {
         align: 'center',
         width: doc.page.width - 100
       })
