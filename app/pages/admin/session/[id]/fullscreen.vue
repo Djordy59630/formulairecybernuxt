@@ -83,8 +83,7 @@
             :key="index"
             :class="[
               'rounded-3xl border-8 flex flex-col items-center justify-center p-4 transition-all relative overflow-hidden',
-              getOptionColor(index),
-              index === stats.correctAnswer && 'ring-8 ring-yellow-400'
+              index === stats.correctAnswer ? getOptionColor(index) : 'bg-gray-600 border-gray-400 text-gray-300'
             ]"
           >
             <!-- Barre de progression -->
@@ -93,21 +92,20 @@
               :style="{ height: `${getOptionStat(index).percentage}%` }"
             ></div>
 
+            <!-- Lettre en haut à gauche -->
+            <div class="absolute top-4 left-4 text-5xl font-black z-10">
+              {{ String.fromCharCode(65 + index) }}
+            </div>
+
             <div class="text-center relative z-10">
-              <div class="text-5xl font-black mb-2">
-                {{ String.fromCharCode(65 + index) }}
-              </div>
-              <div class="text-xl font-bold mb-2">
+              <div class="text-4xl font-bold mb-4 leading-tight">
                 {{ option }}
               </div>
-              <div class="text-4xl font-black text-yellow-300">
+              <div class="text-6xl font-black text-yellow-300">
                 {{ getOptionStat(index).percentage }}%
               </div>
-              <div class="text-lg mt-1">
+              <div class="text-3xl mt-3">
                 ({{ getOptionStat(index).count }} / {{ stats.totalParticipants }})
-              </div>
-              <div v-if="index === stats.correctAnswer" class="text-3xl mt-2">
-                ✅ CORRECT
               </div>
             </div>
           </div>
