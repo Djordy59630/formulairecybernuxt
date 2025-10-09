@@ -17,10 +17,10 @@ export default defineEventHandler(async (event) => {
 
     const sessionRepo = AppDataSource.getRepository('Session')
     const participantRepo = AppDataSource.getRepository('SessionParticipant')
+    const userRepo = AppDataSource.getRepository('User')
 
     const session = await sessionRepo.findOne({
-      where: { id: parseInt(id) },
-      relations: ['admin']
+      where: { id: parseInt(id) }
     })
 
     if (!session) {
@@ -30,11 +30,32 @@ export default defineEventHandler(async (event) => {
       })
     }
 
+    // Récupérer l'admin
+    const admin = await userRepo.findOne({
+      where: { id: session.adminId }
+    })
+
     // Récupérer les participants
     const participants = await participantRepo.find({
-      where: { sessionId: session.id },
-      relations: ['user']
+      where: { sessionId: session.id }
     })
+
+    // Récupérer les users des participants
+    const participantsWithUsers = await Promise.all(
+      participants.map(async (p) => {
+        const user = await userRepo.findOne({
+          where: { id: p.userId }
+        })
+        return {
+          id: p.id,
+          user: {
+            id: user.id,
+            name: user.name
+          },
+          joinedAt: p.joinedAt
+        }
+      })
+    )
 
     return {
       session: {
@@ -43,19 +64,13 @@ export default defineEventHandler(async (event) => {
         code: session.code,
         status: session.status,
         currentQuestion: session.currentQuestion,
+        questionPhase: session.questionPhase,
         admin: {
-          id: session.admin.id,
-          name: session.admin.name
+          id: admin.id,
+          name: admin.name
         }
       },
-      participants: participants.map(p => ({
-        id: p.id,
-        user: {
-          id: p.user.id,
-          name: p.user.name
-        },
-        joinedAt: p.joinedAt
-      }))
+      participants: participantsWithUsers
     }
   } catch (error: any) {
     throw createError({
