@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
     const sessionRepo = AppDataSource.getRepository('Session')
     const participantRepo = AppDataSource.getRepository('SessionParticipant')
     const userRepo = AppDataSource.getRepository('User')
+    const questionRepo = AppDataSource.getRepository('Question')
 
     // Vérifier que la session existe
     const session = await sessionRepo.findOne({
@@ -37,9 +38,14 @@ export default defineEventHandler(async (event) => {
       })
     }
 
-    // Générer le PDF une seule fois
+    // Récupérer toutes les questions avec leurs réponses
+    const questions = await questionRepo.find({
+      order: { order: 'ASC' }
+    })
+
+    // Générer le PDF une seule fois avec les questions
     console.log('📄 Génération du PDF...')
-    const pdfBuffer = await generatePerduPDF()
+    const pdfBuffer = await generatePerduPDF(questions)
 
     // Envoyer l'email à chaque participant
     const results = []
