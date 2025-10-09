@@ -1,8 +1,8 @@
 <template>
-  <div class="h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
-    <div v-if="currentQuestion" class="h-screen flex flex-col">
+  <div class="h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 flex flex-col">
+    <div v-if="currentQuestion" class="h-full flex flex-col overflow-hidden">
       <!-- Header compact avec contrôles -->
-      <div class="flex justify-between items-center p-4 bg-gray-900 bg-opacity-80">
+      <div class="flex justify-between items-center p-3 bg-gray-900 bg-opacity-80 flex-shrink-0">
         <button
           @click="exitFullscreen"
           class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors"
@@ -44,29 +44,29 @@
       </div>
 
       <!-- PHASE 1: Answer -->
-      <div v-if="currentPhase === 'answer'" class="flex-1 flex flex-col p-8">
+      <div v-if="currentPhase === 'answer'" class="flex-1 flex flex-col p-4 overflow-hidden">
         <!-- Question -->
-        <div class="mb-8">
-          <h1 class="text-5xl md:text-7xl font-bold text-white text-center">
+        <div class="mb-4 flex-shrink-0">
+          <h1 class="text-4xl md:text-5xl font-bold text-white text-center">
             {{ currentQuestion.question }}
           </h1>
         </div>
 
         <!-- Grid de réponses fullscreen -->
-        <div class="flex-1 grid grid-cols-2 gap-6">
+        <div class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
           <div
             v-for="(option, index) in currentQuestion.options"
             :key="index"
             :class="[
-              'rounded-3xl border-8 flex items-center justify-center p-8 transition-all',
+              'rounded-3xl border-8 flex items-center justify-center p-4 transition-all',
               getOptionColor(index)
             ]"
           >
             <div class="text-center">
-              <div class="text-8xl font-black mb-6">
+              <div class="text-6xl font-black mb-3">
                 {{ String.fromCharCode(65 + index) }}
               </div>
-              <div class="text-3xl font-bold leading-tight">
+              <div class="text-2xl font-bold leading-tight">
                 {{ option }}
               </div>
             </div>
@@ -75,21 +75,21 @@
       </div>
 
       <!-- PHASE 2: Results -->
-      <div v-else-if="currentPhase === 'results' && stats" class="flex-1 flex flex-col p-8">
+      <div v-else-if="currentPhase === 'results' && stats" class="flex-1 flex flex-col p-4 overflow-hidden">
         <!-- Question -->
-        <div class="mb-8">
-          <h1 class="text-4xl md:text-6xl font-bold text-white text-center">
+        <div class="mb-4 flex-shrink-0">
+          <h1 class="text-3xl md:text-4xl font-bold text-white text-center">
             {{ currentQuestion.question }}
           </h1>
         </div>
 
         <!-- Grid de réponses avec stats -->
-        <div class="flex-1 grid grid-cols-2 gap-6">
+        <div class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
           <div
             v-for="(option, index) in currentQuestion.options"
             :key="index"
             :class="[
-              'rounded-3xl border-8 flex flex-col items-center justify-center p-8 transition-all relative overflow-hidden',
+              'rounded-3xl border-8 flex flex-col items-center justify-center p-4 transition-all relative overflow-hidden',
               getOptionColor(index),
               index === stats.correctAnswer && 'ring-8 ring-yellow-400'
             ]"
@@ -101,19 +101,19 @@
             ></div>
 
             <div class="text-center relative z-10">
-              <div class="text-8xl font-black mb-4">
+              <div class="text-5xl font-black mb-2">
                 {{ String.fromCharCode(65 + index) }}
               </div>
-              <div class="text-3xl font-bold mb-4">
+              <div class="text-xl font-bold mb-2">
                 {{ option }}
               </div>
-              <div class="text-5xl font-black text-yellow-300">
+              <div class="text-4xl font-black text-yellow-300">
                 {{ getOptionStat(index).percentage }}%
               </div>
-              <div class="text-2xl mt-2">
+              <div class="text-lg mt-1">
                 ({{ getOptionStat(index).count }} / {{ stats.totalParticipants }})
               </div>
-              <div v-if="index === stats.correctAnswer" class="text-4xl mt-4">
+              <div v-if="index === stats.correctAnswer" class="text-3xl mt-2">
                 ✅ CORRECT
               </div>
             </div>
