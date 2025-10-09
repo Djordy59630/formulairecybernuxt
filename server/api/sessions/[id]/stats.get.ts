@@ -41,11 +41,14 @@ export default defineEventHandler(async (event) => {
     const participantIds = participants.map(p => p.id)
 
     // Récupérer toutes les réponses pour cette question
-    const answers = await answerRepo
-      .createQueryBuilder('answer')
-      .where('answer.questionId = :questionId', { questionId: currentQuestion.id })
-      .andWhere('answer.sessionParticipantId IN (:...participantIds)', { participantIds })
-      .getMany()
+    let answers = []
+    if (participantIds.length > 0) {
+      answers = await answerRepo
+        .createQueryBuilder('answer')
+        .where('answer.questionId = :questionId', { questionId: currentQuestion.id })
+        .andWhere('answer.sessionParticipantId IN (:...participantIds)', { participantIds })
+        .getMany()
+    }
 
     // Calculer les stats par option
     const optionStats = currentQuestion.options.map((_: string, index: number) => {
