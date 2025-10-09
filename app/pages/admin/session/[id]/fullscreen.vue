@@ -9,9 +9,14 @@
         >
           ✕ Quitter
         </button>
-        <span class="text-green-400 font-mono text-lg">
-          Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}
-        </span>
+        <div class="flex items-center gap-6">
+          <span class="text-green-400 font-mono text-lg">
+            Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}
+          </span>
+          <span class="text-blue-400 font-mono text-lg">
+            📊 {{ answersCount.answeredCount }} / {{ answersCount.totalParticipants }} réponses
+          </span>
+        </div>
         <div class="flex gap-2">
           <button
             v-if="currentQuestionIndex > 0"
@@ -75,6 +80,7 @@ const sessionId = computed(() => parseInt(route.params.id as string))
 const session = ref<any>(null)
 const questions = ref<any[]>([])
 const currentQuestionIndex = ref(0)
+const answersCount = ref({ totalParticipants: 0, answeredCount: 0 })
 
 const currentQuestion = computed(() => {
   return questions.value[currentQuestionIndex.value]
@@ -139,20 +145,32 @@ const exitFullscreen = () => {
 
 let pollingInterval: NodeJS.Timeout | null = null
 
+const fetchAnswersCount = async () => {
+  try {
+    const data = await useApi(`/api/sessions/${sessionId.value}/answers-count`)
+    answersCount.value = data
+  } catch (err) {
+    // Silent error
+  }
+}
+
 const pollSession = async () => {
   try {
     const data = await useApi(`/api/sessions/${sessionId.value}`)
     session.value = data.session
     currentQuestionIndex.value = session.value.currentQuestion
+
+    // Récupérer aussi le nombre de réponses
+    await fetchAnswersCount()
   } catch (err) {
     // Silent error
   }
 }
 
 onMounted(async () => {
-  await Promise.all([fetchSession(), fetchQuestions()])
+  await Promise.all([fetchSession(), fetchQuestions(), fetchAnswersCount()])
 
-  // Polling pour synchroniser la question courante
+  // Polling pour synchroniser la question courante et le nombre de réponses
   pollingInterval = setInterval(pollSession, 1000)
 })
 

@@ -15,7 +15,7 @@
     </div>
 
     <!-- Active quiz - Fullscreen cards -->
-    <div v-else-if="session?.status === 'active' && currentQuestion" class="min-h-screen flex flex-col p-4">
+    <div v-else-if="session?.status === 'active' && currentQuestion && !hasAnswered" class="min-h-screen flex flex-col p-4">
       <!-- Compact header -->
       <div class="text-center mb-4">
         <h1 class="text-xl font-bold text-green-400 font-mono">
@@ -30,24 +30,59 @@
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           @click="selectAnswer(index)"
-          :disabled="hasAnswered"
           :class="[
             'rounded-3xl border-8 transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center',
             getOptionColor(index),
-            selectedAnswer === index && !hasAnswered && 'ring-8 ring-white',
-            hasAnswered && selectedAnswer === index && (answerResult ? 'ring-8 ring-green-300' : 'ring-8 ring-red-300'),
-            hasAnswered && 'opacity-75 cursor-not-allowed'
+            selectedAnswer === index && 'ring-8 ring-white'
           ]"
         >
           <div class="text-center">
             <div :class="['text-9xl font-black mb-4', getOptionTextColor(index)]">
               {{ String.fromCharCode(65 + index) }}
             </div>
-            <div v-if="selectedAnswer === index && hasAnswered" class="text-6xl">
-              {{ answerResult ? '✓' : '✗' }}
-            </div>
           </div>
         </button>
+      </div>
+    </div>
+
+    <!-- Cybersecurity Loader - Waiting for next question -->
+    <div v-else-if="session?.status === 'active' && hasAnswered" class="min-h-screen flex items-center justify-center p-4">
+      <div class="text-center">
+        <!-- Animated hexagon loader -->
+        <div class="relative w-48 h-48 mx-auto mb-8">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-32 h-32 border-4 border-green-500 animate-spin" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></div>
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center animate-pulse">
+            <div class="w-24 h-24 border-4 border-blue-500" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></div>
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-4xl">🔒</span>
+          </div>
+        </div>
+
+        <!-- Matrix-style text -->
+        <div class="space-y-4">
+          <h2 class="text-3xl font-bold text-green-400 font-mono animate-pulse">
+            [ PROCESSING ]
+          </h2>
+          <div class="text-green-500 font-mono text-lg space-y-2">
+            <p class="animate-pulse">▓▓▓▓▓▓▓▓▓▓ ENCRYPTING DATA ▓▓▓▓▓▓▓▓▓▓</p>
+            <p class="animate-pulse delay-100">// Waiting for next question...</p>
+            <p class="text-gray-400 text-sm mt-4">
+              {{ answerResult ? '✓ Réponse correcte enregistrée' : '✗ Réponse incorrecte enregistrée' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Binary rain effect -->
+        <div class="mt-8 font-mono text-green-500 text-xs opacity-30 overflow-hidden h-20">
+          <div class="animate-scroll">
+            <p>01001000 01100001 01100011 01101011 01101001 01101110 01100111</p>
+            <p>01010011 01100101 01100011 01110101 01110010 01101001 01110100</p>
+            <p>01000011 01111001 01100010 01100101 01110010 01010011 01100101</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -110,13 +145,34 @@ const fetchCurrentQuestion = async () => {
     if (!currentQuestion.value || currentQuestion.value.id !== question.id) {
       currentQuestion.value = question
 
-      // Vérifier si on a déjà répondu à cette question
-      if (answeredQuestionIds.value.has(question.id)) {
-        hasAnswered.value = true
-      } else {
-        selectedAnswer.value = null
-        hasAnswered.value = false
-        answerResult.value = false
+      // Vérifier si on a déjà répondu à cette question via l'API
+      try {
+        const checkData = await useApi('/api/answers/check', {
+          method: 'POST',
+          body: {
+            questionId: question.id,
+            sessionId: sessionId.value
+          }
+        })
+
+        if (checkData.hasAnswered) {
+          hasAnswered.value = true
+          answerResult.value = checkData.isCorrect
+          answeredQuestionIds.value.add(question.id)
+        } else {
+          selectedAnswer.value = null
+          hasAnswered.value = false
+          answerResult.value = false
+        }
+      } catch (checkErr) {
+        // Si l'API échoue, utiliser l'état local
+        if (answeredQuestionIds.value.has(question.id)) {
+          hasAnswered.value = true
+        } else {
+          selectedAnswer.value = null
+          hasAnswered.value = false
+          answerResult.value = false
+        }
       }
     }
   } catch (err) {
