@@ -86,8 +86,9 @@
               index === stats.correctAnswer ? getOptionColor(index) : 'bg-gray-600 border-gray-400 text-gray-300'
             ]"
           >
-            <!-- Barre de progression -->
+            <!-- Barre de progression (uniquement sur les mauvaises réponses) -->
             <div
+              v-if="index !== stats.correctAnswer"
               class="absolute bottom-0 left-0 right-0 bg-white bg-opacity-30 transition-all duration-1000"
               :style="{ height: `${getOptionStat(index).percentage}%` }"
             ></div>
@@ -97,15 +98,14 @@
               {{ String.fromCharCode(65 + index) }}
             </div>
 
+            <!-- Nombre de réponses en bas à droite -->
+            <div class="absolute bottom-4 right-4 text-3xl font-bold z-10">
+              {{ getOptionStat(index).count }}
+            </div>
+
             <div class="text-center relative z-10">
-              <div class="text-4xl font-bold mb-4 leading-tight">
+              <div class="text-5xl font-bold leading-tight">
                 {{ option }}
-              </div>
-              <div class="text-6xl font-black text-yellow-300">
-                {{ getOptionStat(index).percentage }}%
-              </div>
-              <div class="text-3xl mt-3">
-                ({{ getOptionStat(index).count }} / {{ stats.totalParticipants }})
               </div>
             </div>
           </div>
@@ -240,6 +240,13 @@ const pollSession = async () => {
 
     // Récupérer le nombre de réponses
     await fetchAnswersCount()
+
+    // Passer automatiquement en phase results si tout le monde a répondu
+    if (currentPhase.value === 'answer' &&
+        answersCount.value.totalParticipants > 0 &&
+        answersCount.value.answeredCount === answersCount.value.totalParticipants) {
+      await setPhase('results')
+    }
 
     // Charger les stats si on est en phase results
     if (currentPhase.value === 'results') {
