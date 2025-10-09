@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
-    <div v-if="currentQuestion" class="min-h-screen flex flex-col">
+  <div class="h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
+    <div v-if="currentQuestion" class="h-screen flex flex-col">
       <!-- Header compact avec contrôles -->
       <div class="flex justify-between items-center p-4 bg-gray-900 bg-opacity-80">
         <button
