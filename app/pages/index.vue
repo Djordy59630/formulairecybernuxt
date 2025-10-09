@@ -76,23 +76,41 @@
               class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded text-white focus:border-green-500 focus:outline-none"
               placeholder="••••••••"
             />
-          </div>
-
-          <div class="flex items-center">
-            <input
-              v-model="registerForm.isAdmin"
-              type="checkbox"
-              id="isAdmin"
-              class="w-4 h-4 text-green-500 bg-gray-900 border-gray-700 rounded focus:ring-green-500"
-            />
-            <label for="isAdmin" class="ml-2 text-sm text-gray-300">
-              Je suis administrateur
-            </label>
+            <p class="text-xs text-gray-400 mt-1">
+              Min. 8 caractères : majuscule, minuscule, chiffre et caractère spécial
+            </p>
+            <div v-if="registerForm.password" class="mt-2 space-y-1">
+              <div class="flex items-center gap-2 text-xs">
+                <span :class="passwordValidation.hasMinLength ? 'text-green-400' : 'text-red-400'">
+                  {{ passwordValidation.hasMinLength ? '✓' : '✗' }} Au moins 8 caractères
+                </span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span :class="passwordValidation.hasUppercase ? 'text-green-400' : 'text-red-400'">
+                  {{ passwordValidation.hasUppercase ? '✓' : '✗' }} Une majuscule
+                </span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span :class="passwordValidation.hasLowercase ? 'text-green-400' : 'text-red-400'">
+                  {{ passwordValidation.hasLowercase ? '✓' : '✗' }} Une minuscule
+                </span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span :class="passwordValidation.hasNumber ? 'text-green-400' : 'text-red-400'">
+                  {{ passwordValidation.hasNumber ? '✓' : '✗' }} Un chiffre
+                </span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span :class="passwordValidation.hasSpecial ? 'text-green-400' : 'text-red-400'">
+                  {{ passwordValidation.hasSpecial ? '✓' : '✗' }} Un caractère spécial (!@#$%^&*)
+                </span>
+              </div>
+            </div>
           </div>
 
           <button
             type="submit"
-            :disabled="loading"
+            :disabled="loading || !isPasswordValid"
             class="w-full py-3 bg-green-500 hover:bg-green-600 text-gray-900 font-bold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {{ loading ? 'Inscription...' : 'S\'inscrire' }}
@@ -152,8 +170,7 @@ const error = ref('')
 const registerForm = reactive({
   name: '',
   email: '',
-  password: '',
-  isAdmin: false
+  password: ''
 })
 
 const loginForm = reactive({
@@ -161,16 +178,42 @@ const loginForm = reactive({
   password: ''
 })
 
+const passwordValidation = computed(() => {
+  const password = registerForm.password
+  return {
+    hasMinLength: password.length >= 8,
+    hasUppercase: /[A-Z]/.test(password),
+    hasLowercase: /[a-z]/.test(password),
+    hasNumber: /[0-9]/.test(password),
+    hasSpecial: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)
+  }
+})
+
+const isPasswordValid = computed(() => {
+  const validation = passwordValidation.value
+  return validation.hasMinLength &&
+         validation.hasUppercase &&
+         validation.hasLowercase &&
+         validation.hasNumber &&
+         validation.hasSpecial
+})
+
 const handleRegister = async () => {
   try {
     loading.value = true
     error.value = ''
 
+    if (!isPasswordValid.value) {
+      error.value = 'Le mot de passe ne respecte pas les critères de sécurité'
+      loading.value = false
+      return
+    }
+
     const data = await register(
       registerForm.email,
       registerForm.name,
       registerForm.password,
-      registerForm.isAdmin ? 'admin' : 'user'
+      'user'
     )
 
     // Rediriger selon le rôle retourné par l'API

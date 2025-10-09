@@ -88,17 +88,6 @@ export const cyberSecurityQuestions = [
     order: 8
   },
   {
-    question: "Quel type de malware peut se propager sans action de l'utilisateur ?",
-    options: [
-      "Ver (Worm)",
-      "Trojan (Cheval de Troie)",
-      "Spyware",
-      "Adware"
-    ],
-    correctAnswer: 0,
-    order: 9
-  },
-  {
     question: "Quelle est la vulnérabilité des gestionnaires de mots de passe ?",
     options: [
       "Ils stockent tout en clair",
@@ -107,18 +96,7 @@ export const cyberSecurityQuestions = [
       "Ils ne fonctionnent pas avec l'authentification à deux facteurs"
     ],
     correctAnswer: 1,
-    order: 10
-  },
-  {
-    question: "Quelle est la capacité maximale typique d'une attaque DDoS moderne enregistrée en 2023 ?",
-    options: [
-      "10 Gbps",
-      "100 Gbps",
-      "Plus de 1 Tbps",
-      "500 Mbps"
-    ],
-    correctAnswer: 2,
-    order: 11
+    order: 9
   },
   {
     question: "Pourquoi une vulnérabilité 'Zero-day' est-elle particulièrement dangereuse ?",
@@ -129,18 +107,7 @@ export const cyberSecurityQuestions = [
       "Elle est gratuite sur le dark web"
     ],
     correctAnswer: 1,
-    order: 12
-  },
-  {
-    question: "Quelle technique de social engineering consiste à suivre quelqu'un dans un bâtiment sécurisé ?",
-    options: [
-      "Phishing",
-      "Pretexting",
-      "Tailgating",
-      "Baiting"
-    ],
-    correctAnswer: 2,
-    order: 13
+    order: 10
   },
   {
     question: "Un pare-feu Windows Defender activé protège-t-il contre les attaques internes (lateral movement) ?",
@@ -151,18 +118,7 @@ export const cyberSecurityQuestions = [
       "Seulement si combiné avec un antivirus"
     ],
     correctAnswer: 2,
-    order: 14
-  },
-  {
-    question: "Quelle injection SQL permet de contourner une authentification basique ?",
-    options: [
-      "SELECT * FROM users",
-      "DROP TABLE users;",
-      "' OR '1'='1' --",
-      "UPDATE users SET admin=1"
-    ],
-    correctAnswer: 2,
-    order: 15
+    order: 11
   },
   {
     question: "Quel pourcentage des cyberattaques exploitent des vulnérabilités pour lesquelles un patch existe déjà ?",
@@ -173,7 +129,7 @@ export const cyberSecurityQuestions = [
       "Environ 90%"
     ],
     correctAnswer: 2,
-    order: 16
+    order: 12
   },
   {
     question: "Que vérifie réellement un certificat SSL/TLS ?",
@@ -184,7 +140,7 @@ export const cyberSecurityQuestions = [
       "La vitesse de connexion au serveur"
     ],
     correctAnswer: 1,
-    order: 17
+    order: 13
   },
   {
     question: "Quelle proportion d'Internet représente approximativement le Dark Web ?",
@@ -195,7 +151,7 @@ export const cyberSecurityQuestions = [
       "10%"
     ],
     correctAnswer: 2,
-    order: 18
+    order: 14
   },
   {
     question: "Quel pourcentage des entreprises qui paient une rançon récupèrent réellement toutes leurs données ?",
@@ -206,51 +162,7 @@ export const cyberSecurityQuestions = [
       "65%"
     ],
     correctAnswer: 2,
-    order: 19
-  },
-  {
-    question: "Dans quel cas le chiffrement E2E peut-il être compromis ?",
-    options: [
-      "Jamais, c'est impossible",
-      "Si l'appareil de l'utilisateur est compromis (malware, keylogger)",
-      "Si le serveur est hacké",
-      "Uniquement avec une autorisation judiciaire"
-    ],
-    correctAnswer: 1,
-    order: 20
-  },
-  {
-    question: "Quel protocole permet d'établir une connexion sécurisée entre un client et un serveur VPN ?",
-    options: [
-      "HTTP",
-      "FTP",
-      "OpenVPN ou WireGuard",
-      "SMTP"
-    ],
-    correctAnswer: 2,
-    order: 21
-  },
-  {
-    question: "Combien de bits contient une clé de chiffrement AES-256 ?",
-    options: [
-      "128 bits",
-      "256 bits",
-      "512 bits",
-      "1024 bits"
-    ],
-    correctAnswer: 1,
-    order: 22
-  },
-  {
-    question: "Quelle est la principale faiblesse du protocole WEP pour les réseaux WiFi ?",
-    options: [
-      "Il est trop lent",
-      "Il peut être cracké en quelques minutes avec les bons outils",
-      "Il ne fonctionne pas avec les smartphones",
-      "Il consomme trop d'énergie"
-    ],
-    correctAnswer: 1,
-    order: 23
+    order: 15
   },
   {
     question: "Qu'est-ce qu'un 'honeypot' en cybersécurité ?",
@@ -261,7 +173,7 @@ export const cyberSecurityQuestions = [
       "Un protocole de chiffrement"
     ],
     correctAnswer: 1,
-    order: 24
+    order: 16
   },
   {
     question: "Quelle attaque consiste à intercepter la communication entre deux parties ?",
@@ -272,61 +184,6 @@ export const cyberSecurityQuestions = [
       "Brute Force"
     ],
     correctAnswer: 2,
-    order: 25
+    order: 17
   },
-  {
-    question: "Quel port TCP est utilisé par défaut pour les connexions HTTPS ?",
-    options: [
-      "80",
-      "443",
-      "8080",
-      "21"
-    ],
-    correctAnswer: 1,
-    order: 26
-  },
-  {
-    question: "Qu'est-ce que le 'privilege escalation' ?",
-    options: [
-      "Augmenter la vitesse d'un processeur",
-      "Obtenir des droits d'accès supérieurs dans un système",
-      "Améliorer les performances réseau",
-      "Installer plusieurs antivirus"
-    ],
-    correctAnswer: 1,
-    order: 27
-  },
-  {
-    question: "Quelle technique utilise des caractères spéciaux pour exploiter une commande système ?",
-    options: [
-      "Buffer Overflow",
-      "SQL Injection",
-      "Command Injection",
-      "Cross-Site Scripting"
-    ],
-    correctAnswer: 2,
-    order: 28
-  },
-  {
-    question: "Combien de temps faut-il garder des logs de sécurité selon les bonnes pratiques ?",
-    options: [
-      "1 semaine",
-      "1 mois",
-      "Au minimum 6 mois à 1 an",
-      "Pas besoin de les garder"
-    ],
-    correctAnswer: 2,
-    order: 29
-  },
-  {
-    question: "Qu'est-ce qu'une attaque par force brute distribuée (Distributed Brute Force) ?",
-    options: [
-      "Une attaque depuis plusieurs machines pour éviter la détection",
-      "Un virus qui se propage rapidement",
-      "Un type de ransomware",
-      "Une technique de phishing avancée"
-    ],
-    correctAnswer: 0,
-    order: 30
-  }
 ]
