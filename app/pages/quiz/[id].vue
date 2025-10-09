@@ -51,17 +51,16 @@
         <!-- Animated hexagon loader -->
         <div class="relative w-48 h-48 mx-auto mb-8">
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-32 h-32 border-4 border-green-500 animate-spin" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></div>
-          </div>
-          <div class="absolute inset-0 flex items-center justify-center animate-pulse">
-            <div class="w-24 h-24 border-4 border-blue-500" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></div>
+            <div class="w-32 h-32 border-4 border-green-500" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: spin 3s linear infinite;"></div>
           </div>
           <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-24 h-24 border-4 border-blue-500" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: spin-reverse 3s linear infinite;"></div>
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center z-20">
             <span class="text-4xl">🔒</span>
           </div>
         </div>
 
-        <!-- Matrix-style text -->
         <div class="space-y-4">
           <h2 class="text-3xl font-bold text-green-400 font-mono animate-pulse">
             [ PROCESSING ]
@@ -72,15 +71,6 @@
             <p class="text-gray-400 text-sm mt-4">
               {{ answerResult ? '✓ Réponse correcte enregistrée' : '✗ Réponse incorrecte enregistrée' }}
             </p>
-          </div>
-        </div>
-
-        <!-- Binary rain effect -->
-        <div class="mt-8 font-mono text-green-500 text-xs opacity-30 overflow-hidden h-20">
-          <div class="animate-scroll">
-            <p>01001000 01100001 01100011 01101011 01101001 01101110 01100111</p>
-            <p>01010011 01100101 01100011 01110101 01110010 01101001 01110100</p>
-            <p>01000011 01111001 01100010 01100101 01110010 01010011 01100101</p>
           </div>
         </div>
       </div>
@@ -251,3 +241,23 @@ onUnmounted(() => {
   }
 })
 </script>
+
+<style scoped>
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+</style>

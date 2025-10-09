@@ -9,7 +9,19 @@ export default {
     "./app.vue",
   ],
   theme: {
-    extend: {},
+    extend: {
+      keyframes: {
+        'matrix-fall': {
+          '0%': { transform: 'translateY(-150px)', opacity: '0' },
+          '5%': { opacity: '1' },
+          '95%': { opacity: '1' },
+          '100%': { transform: 'translateY(calc(100vh + 50px))', opacity: '0' }
+        }
+      },
+      animation: {
+        'matrix-fall': 'matrix-fall linear infinite'
+      }
+    },
   },
   plugins: [],
 }
